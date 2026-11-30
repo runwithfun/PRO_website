@@ -21,7 +21,7 @@ export const ROUTES = [
     file: 'features.html',
     title: 'Features — P.R.O. AI Coach for Apple Health',
     description:
-      '65+ features: a free MCP connector for ChatGPT and Claude, widget dashboards, 50+ sports, training plans and an AI coach built on your Apple Health data.',
+      'What P.R.O. does: a free MCP connector for ChatGPT and Claude, widget dashboards, 50+ sports, training plans and an AI coach built on your Apple Health data.',
   },
   {
     path: '/faq',
@@ -61,7 +61,6 @@ export const ROUTES = [
     title: 'Support — P.R.O.',
     description:
       'Contact P.R.O. support at mail@proapp.uk and fix common issues: connecting AI assistants, revoking access, missing data, account deletion, subscriptions.',
-    faq: 'support',
     sources: ['src/pages/Support.jsx', 'src/content/support.js'],
   },
   {
@@ -141,7 +140,6 @@ export const ROUTES = [
     title: 'Analyze Apple Health Data with AI: 5 Ways Compared (2026)',
     description:
       'Ask ChatGPT, Claude or Grok about your Apple Health data: a free MCP connector, built-in features (US only), export uploads, apps and local servers compared.',
-    faq: 'analyze',
     dateModified: '2026-11-26',
     sources: ['src/pages/AnalyzeAppleHealth.jsx', 'src/content/analyzeAppleHealth.js'],
   },
@@ -183,7 +181,7 @@ export const ROUTES = [
   {
     path: '/best-apple-health-mcp-servers',
     file: 'best-apple-health-mcp-servers.html',
-    title: `${bestMcpAll.length} Best Apple Health MCP Servers (2026): Free, Hosted, Local`,
+    title: `${bestMcpAll.length} Apple Health MCP Servers Compared (2026): Free, Hosted, Local`,
     description:
       'P.R.O., telo, Wellness Project, freddy, Fulcra, Shape, HealthAPI, Marrow, Vaultbeat and open-source export servers compared: price, computer, best use. Nov 26, 2026.',
     faq: 'bestMcp',
@@ -195,7 +193,6 @@ export const ROUTES = [
     file: `${a.path.slice(1)}.html`,
     title: a.title,
     description: a.description,
-    faq: a.faqKey,
     sources: ['src/pages/Alternative.jsx', 'src/pages/alternatives.css', 'src/content/alternatives.js'],
   })),
   {
@@ -204,9 +201,19 @@ export const ROUTES = [
     title: 'P.R.O. vs Athlytic, Bevel, WHOOP & Runna: AI Coach Apps',
     description:
       'Compare AI coach apps on MCP, price, hardware, plans and recovery: P.R.O. vs Athlytic, Bevel, WHOOP, Gentler Streak, Runna and ChatGPT Health.',
-    faq: 'compare',
     sources: ['src/pages/Compare.jsx', 'src/content/compare.js'],
   },
 ];
+
+// Pages that stay live and linked but out of search: the prerender adds a robots
+// noindex meta, the sitemap skips them and sibling lists on indexable pages leave them out.
+export const NOINDEX_PATHS = [
+  '/garmin-to-chatgpt', '/whoop-to-chatgpt', '/oura-to-chatgpt',
+  '/apple-health-cherry-studio', '/apple-health-manus', '/apple-health-superhuman', '/apple-health-grok-bot',
+  '/athlytic-alternative', '/tools',
+  '/coros-apple-health', '/polar-apple-health', '/zwift-apple-health',
+];
+export const isNoindex = (path) => NOINDEX_PATHS.includes(path);
+for (const route of ROUTES) if (isNoindex(route.path)) route.noindex = true;
 
 export const REDIRECTS = [{ from: '/apple-health-chatgpt-claude', to: '/mcp-connect' }];

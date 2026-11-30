@@ -3,6 +3,7 @@ import { MethodBadge, SyncMark, MenuPath, StepMock, PriorityMock } from '../comp
 import { deviceGuides } from '../content/deviceGuides';
 import { deviceChats } from '../content/deviceChatgpt';
 import { HUB_PATH, APP_STORE, APPLE_PRIORITY_SOURCE, PRIORITY_PATH, PRIORITY_STEPS, METHOD_HINT, formatChecked } from '../content/appleHealthSync';
+import { isNoindex } from '../seo';
 import './mcp-connect.css';
 import './assistant-guide.css';
 import './tools.css';
@@ -12,7 +13,7 @@ import './device-guide.css';
 export default function DeviceGuide({ id }) {
   const g = deviceGuides.find((x) => x.id === id);
   const app = g.app || g.name;
-  const others = deviceGuides.filter((x) => x.id !== id);
+  const others = deviceGuides.filter((x) => x.id !== id && !isNoindex(x.path));
   const synced = g.syncs.filter((s) => s.ok === true).map((s) => s.type);
   const counts = { yes: synced.length, part: g.syncs.filter((s) => s.ok === 'partial').length };
   const sources = g.sources.some(([, url]) => url === APPLE_PRIORITY_SOURCE[1]) ? g.sources : [...g.sources, APPLE_PRIORITY_SOURCE];

@@ -2,8 +2,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROUTES, REDIRECTS } from '../src/seo.js';
+import { ROUTES, REDIRECTS, NOINDEX_PATHS } from '../src/seo.js';
 import { mcpDemo } from '../src/content/mcpDemo.js';
+import { connectionSteps } from '../src/content/mcpGuides.js';
 import { deviceGuides } from '../src/content/deviceGuides.js';
 import { HUB_PATH } from '../src/content/appleHealthSync.js';
 import { deviceChats, chatSteps, guideOf } from '../src/content/deviceChatgpt.js';
@@ -13,6 +14,10 @@ const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll("'", '&#x27;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
+// FAQPage markup stays on these pages only; HowTo markup is gone everywhere.
+const FAQ_SCHEMA = new Set(['/faq', '/mcp-connect', '/apple-health-mcp', '/apple-health-ai-outside-us', '/what-is-a-good-hrv', '/zone-2-calculator', '/apple-watch-readiness-score', HUB_PATH, '/best-apple-health-mcp-servers']);
+const ROBOTS_NOINDEX = '<meta name="robots" content="noindex, follow" />';
+for (const p of NOINDEX_PATHS) assert.ok(ROUTES.some(r => r.path === p && r.noindex), `${p}: noindex path without a route`);
 for (const route of ROUTES) {
   const html = fs.readFileSync(path.join(dist, route.file), 'utf8');
   assert.equal((html.match(/<h1[\s>]/g) ?? []).length, 1, `${route.path}: one h1`);
@@ -34,44 +39,47 @@ for (const route of ROUTES) {
   }
   if (route.device) {
     const guide = deviceGuides.find(g => g.id === route.device);
-    const howto = graph.find(n => n['@type'] === 'HowTo');
-    assert.equal(howto.step.length, guide.steps.length, `${route.path}: HowTo steps`);
-    for (const step of howto.step) assert.ok(html.includes(escape(step.text)), `${route.path}: missing visible step ${step.name}`);
-    const faq = graph.find(n => n['@type'] === 'FAQPage');
-    for (const question of faq.mainEntity) {
-      assert.ok(html.includes(escape(question.name)) && html.includes(escape(question.acceptedAnswer.text)), `${route.path}: FAQ differs from visible answer: ${question.name}`);
-    }
+    for (const step of guide.steps) assert.ok(html.includes(escape(step.text)), `${route.path}: missing visible step ${step.title}`);
     assert.equal(graph.find(n => n['@type'] === 'BreadcrumbList').itemListElement.length, 3, `${route.path}: breadcrumbs`);
     assert.ok(!/<img\b/.test(html.match(/<main[\s>][\s\S]*<\/main>/)[0]), `${route.path}: guides use drawn mock-ups, not images`);
   }
   if (route.deviceChat) {
     const page = deviceChats.find(c => c.id === route.deviceChat);
-    const howto = graph.find(n => n['@type'] === 'HowTo');
-    assert.equal(howto.step.length, chatSteps(page).length, `${route.path}: HowTo steps`);
-    for (const step of howto.step) assert.ok(html.includes(escape(step.text)), `${route.path}: missing visible step ${step.name}`);
+    for (const step of chatSteps(page)) assert.ok(html.includes(escape(step.text)), `${route.path}: missing visible step ${step.title}`);
     assert.equal(graph.find(n => n['@type'] === 'BreadcrumbList').itemListElement.length, 3, `${route.path}: breadcrumbs`);
     const guide = fs.readFileSync(path.join(dist, ROUTES.find(r => r.path === guideOf(page).path).file), 'utf8');
     assert.ok(guide.includes(`href="${route.path}"`), `${guideOf(page).path} links to ${route.path}`);
   }
-  if (route.deviceChat || route.faq === 'bestMcp') {
-    const faq = graph.find(n => n['@type'] === 'FAQPage');
-    for (const question of faq.mainEntity) {
+  assert.ok(!graph.some(n => n['@type'] === 'HowTo') && !html.includes('"HowTo"'), `${route.path}: no HowTo markup`);
+  const faqPages = graph.filter(n => n['@type'] === 'FAQPage');
+  assert.equal(faqPages.length, FAQ_SCHEMA.has(route.path) ? 1 : 0, `${route.path}: FAQPage markup only on the allowed pages`);
+  if (route.faq === 'bestMcp' || route.path === HUB_PATH) {
+    for (const question of faqPages[0].mainEntity) {
       assert.ok(html.includes(escape(question.name)) && html.includes(escape(question.acceptedAnswer.text)), `${route.path}: FAQ differs from visible answer: ${question.name}`);
     }
+  }
+  if (route.deviceChat || route.faq === 'bestMcp') {
     assert.equal(graph.find(n => n['@type'] === 'WebPage').dateModified, route.dateModified, `${route.path}: dateModified`);
   }
   if (route.path === HUB_PATH) {
     const list = graph.find(n => n['@type'] === 'ItemList');
-    assert.equal(list.itemListElement.length, deviceGuides.length, 'Hub lists every device guide');
+    assert.deepEqual(list.itemListElement.map(i => i.url), deviceGuides.filter(g => !NOINDEX_PATHS.includes(g.path)).map(g => `https://proapp.uk${g.path}`), 'Hub ItemList has every indexable device guide');
     for (const guide of deviceGuides) assert.ok(html.includes(`href="${guide.path}"`), `Hub links to ${guide.path}`);
-    assert.ok(graph.some(n => n['@type'] === 'FAQPage'), 'Hub has FAQPage');
   }
-  if (route.path !== '/') assert.ok(sitemap.includes(`https://proapp.uk${route.path}</loc>`), `${route.path}: in sitemap`);
+  assert.equal(html.includes('name="robots"'), Boolean(route.noindex), `${route.path}: robots meta only on noindex pages`);
+  if (route.noindex) {
+    assert.ok(html.includes(ROBOTS_NOINDEX), `${route.path}: robots noindex, follow`);
+    assert.ok(!sitemap.includes(`https://proapp.uk${route.path}</loc>`), `${route.path}: noindex page left out of the sitemap`);
+  } else {
+    assert.ok(sitemap.includes(`https://proapp.uk${route.path}</loc>`), `${route.path}: in sitemap`);
+    // Sibling lists on indexable pages leave noindex pages out.
+    const lists = html.match(/<section[^>]*class="[^"]*ag-others[^"]*"[\s\S]*?<\/section>/g) ?? [];
+    for (const p of NOINDEX_PATHS) assert.ok(!lists.some(l => l.includes(`href="${p}"`)), `${route.path}: sibling list links to noindex ${p}`);
+  }
   if (route.path === '/mcp-connect') {
-    const howto = graph.find(n => n['@type'] === 'HowTo');
-    assert.equal(howto.step.length, 5);
-    for (const step of howto.step) assert.ok(html.includes(step.text), `Missing visible instruction: ${step.name}`);
-    const faq = graph.find(n => n['@type'] === 'FAQPage');
+    assert.equal(connectionSteps.length, 5);
+    for (const step of connectionSteps) assert.ok(html.includes(step.text), `Missing visible instruction: ${step.title}`);
+    const faq = faqPages[0];
     assert.equal(faq.mainEntity.length, 10);
     for (const question of faq.mainEntity) {
       assert.ok(html.includes(escape(question.name)), `Missing visible FAQ: ${question.name}`);

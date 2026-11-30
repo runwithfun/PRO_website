@@ -59,7 +59,7 @@ export const APPS = [
   {
     id: 'whoop',
     name: 'WHOOP Coach',
-    price: 'Membership from $199/yr (band included)',
+    price: 'One $149 first year, then $199/yr; Peak $239/yr; Life $359/yr; band included (checked 26 November 2026)',
     hardware: 'WHOOP band required',
     platforms: 'iOS, Android, web',
     coach: 'Yes — WHOOP Coach (built with OpenAI)',
@@ -156,10 +156,6 @@ export const SOURCES = [
 ];
 
 export const compareFaq = [
-  {
-    q: 'What is the best AI coach app for Apple Health?',
-    a: 'P.R.O. if you want to chat with your Apple Health data, connect ChatGPT or Claude through a free MCP connector and get adaptive training plans with Pro. Athlytic suits an on-device recovery score, WHOOP a dedicated band and Runna running-only plans.',
-  },
   {
     q: 'Is P.R.O. a good Athlytic alternative?',
     a: 'Yes, if you want an AI coach you can chat with and adaptive training plans. P.R.O. adds a chat coach, training plans with Pro and a free MCP connector for ChatGPT and Claude, and it works with any device that writes to Apple Health.',

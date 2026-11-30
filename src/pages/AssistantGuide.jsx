@@ -5,6 +5,7 @@ import Picture from '../components/ui/Picture';
 import { assistantGuides, CHECKED } from '../content/assistantGuides';
 import { MCP_URL } from '../content/mcpGuides';
 import { deviceChats, guideOf } from '../content/deviceChatgpt';
+import { isNoindex } from '../seo';
 import './mcp-connect.css';
 import './assistant-guide.css';
 import './tools.css';
@@ -29,7 +30,7 @@ function Shot({ shot }) {
 
 export default function AssistantGuide({ id }) {
   const g = assistantGuides.find((x) => x.id === id);
-  const others = assistantGuides.filter((x) => x.id !== id);
+  const others = assistantGuides.filter((x) => x.id !== id && !isNoindex(x.path));
   return <div className="mcp-page assistant-page">
     <header className="connect-intro connect-wrap">
       <nav className="ag-crumbs" aria-label="Breadcrumb"><Link to="/mcp-connect">Connect AI assistants</Link><span aria-hidden="true">/</span><span>{g.name}</span></nav>

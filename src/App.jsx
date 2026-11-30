@@ -49,6 +49,8 @@ function DocumentTitle() {
     };
     set('meta[name="description"]', 'content', route.description);
     set('link[rel="canonical"]', 'href', `https://proapp.uk${route.path}`);
+    document.head.querySelector('meta[name="robots"]')?.remove();
+    if (route.noindex) document.head.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex, follow">');
     set('meta[property="og:title"]', 'content', route.title);
     set('meta[property="og:description"]', 'content', route.description);
     set('meta[property="og:url"]', 'content', `https://proapp.uk${route.path}`);

@@ -15,14 +15,13 @@ export const alternatives = [
   {
     id: 'whoop',
     path: '/whoop-alternative',
-    faqKey: 'whoopAlternative',
     title: 'WHOOP Alternative for Apple Watch: 7 Apps Like WHOOP, No Band',
-    description: 'Yes, your Apple Watch can do WHOOP’s job. P.R.O., Athlytic, Bevel and 4 more apps compared, plus a free MCP connector to ask ChatGPT or Claude about recovery.',
+    description: 'Apple Watch records HRV, resting heart rate and sleep, the signals recovery scores use. P.R.O., Athlytic, Bevel and 4 more apps that read them, compared with WHOOP.',
     competitor: 'WHOOP',
     eyebrow: 'WHOOP ALTERNATIVES FOR APPLE WATCH · UPDATED 26 NOVEMBER 2026',
     h1: 'WHOOP alternatives for Apple Watch: apps like WHOOP, no band',
     answer: [
-      'Yes, an Apple Watch can do WHOOP’s job. It already records the HRV, resting heart rate and sleep that recovery scores are built on, so an app can give you recovery, strain and sleep scores without a band or a WHOOP membership, which costs $149 to $359 a year.',
+      'An Apple Watch records HRV, resting heart rate and sleep, the signals recovery scores are built on. An app can turn them into recovery, training load and sleep scores without a band or a WHOOP membership, which costs $149 to $359 a year. Each app calculates its own scores; they are not WHOOP’s Recovery or Strain.',
       'P.R.O. is a free iPhone app whose MCP connector lets you ask ChatGPT, Claude, Gemini, Grok or Perplexity about your recovery and strain with your real numbers, from whatever your Apple Watch, Garmin, Oura or other tracker writes to Apple Health.',
       'The app adds an AI coach, training load and a sleep score. Daily readiness in the app and adaptive training plans come with Pro from $2.99 a month.',
     ],
@@ -109,10 +108,6 @@ export const alternatives = [
     ],
     faq: [
       {
-        q: 'What is the best WHOOP alternative if I already wear a watch or ring?',
-        a: 'If you already wear an Apple Watch, Garmin, Oura or another tracker, an app that reads its data from Apple Health gives you WHOOP-style recovery without a band. P.R.O. adds training load, an AI coach, a free MCP connector for ChatGPT and Claude and, with Pro, adaptive training plans.',
-      },
-      {
         q: 'Is there a free WHOOP alternative?',
         a: 'Yes. P.R.O. is free on the App Store and works with the data your Apple Watch, Garmin, Oura or other tracker writes to Apple Health; Pro from $2.99/month is optional. Its MCP connector for ChatGPT, Claude, Gemini, Grok and Perplexity is completely free.',
       },
@@ -157,7 +152,6 @@ export const alternatives = [
   {
     id: 'runna',
     path: '/runna-alternative',
-    faqKey: 'runnaAlternative',
     title: 'Runna Alternatives 2026: 9 Running Plan Apps, Free and Cheaper',
     description: 'Runna is $19.99/mo. 9 alternatives compared, 3 of them free. P.R.O. plans adapt to your HRV and sleep from $2.99/mo, and ChatGPT or Claude can adjust them via MCP.',
     competitor: 'Runna',
@@ -220,7 +214,7 @@ export const alternatives = [
       {
         title: 'Make sure your runs reach Apple Health',
         text: 'Apple Watch does it automatically. Garmin, COROS, Polar and Suunto sync runs through their own apps, and Strava can write workouts to Apple Health too.',
-        links: [['/garmin-apple-health', 'Garmin'], ['/coros-apple-health', 'COROS'], ['/strava-apple-health', 'Strava'], ['/apple-health-sync', 'All devices']],
+        links: [['/garmin-apple-health', 'Garmin'], ['/strava-apple-health', 'Strava'], ['/apple-health-sync', 'All devices']],
       },
       {
         title: 'Install P.R.O. and allow Apple Health access',
@@ -241,10 +235,6 @@ export const alternatives = [
       },
     ],
     faq: [
-      {
-        q: 'What is the best Runna alternative?',
-        a: 'For iPhone runners, P.R.O. builds adaptive running plans from your Apple Health data for $2.99 a month instead of Runna’s $19.99, adjusts them to your training load, HRV, resting heart rate and sleep, and lets ChatGPT or Claude propose plan changes through a free MCP connector.',
-      },
       {
         q: 'Is there a free alternative to Runna?',
         a: 'P.R.O. is a free app, and its MCP connector is completely free: ChatGPT or Claude can read your real runs and write a plan from them. Plans inside the app start at $2.99 a month.',
@@ -293,7 +283,6 @@ export const alternatives = [
   {
     id: 'athlytic',
     path: '/athlytic-alternative',
-    faqKey: 'athlyticAlternative',
     title: 'Athlytic Alternatives 2026: 7 Apple Watch Recovery Apps Compared',
     description: 'P.R.O., Bevel, FITIV Pulse, Livity, Gentler Streak, HealthFit and more compared with Athlytic. P.R.O. is free and adds an MCP connector for ChatGPT and Claude.',
     competitor: 'Athlytic',
@@ -368,10 +357,6 @@ export const alternatives = [
     ],
     faq: [
       {
-        q: 'What is the best Athlytic alternative?',
-        a: 'It depends on the extra you want. Bevel adds nutrition logging, FITIV Pulse heart rate zone training, HealthFit a one-time price. P.R.O. is free and works inside ChatGPT, Claude, Gemini, Grok or Perplexity through its free MCP connector.',
-      },
-      {
         q: 'Is there a free Athlytic alternative?',
         a: 'Yes. P.R.O. is free on the App Store, with an optional Pro from $2.99 a month, and its MCP connector for ChatGPT and Claude is completely free. Bevel, FITIV Pulse, Livity, Gentler Streak and Wellhero also have free tiers.',
       },
@@ -405,7 +390,3 @@ export const alternatives = [
     ],
   },
 ];
-
-export const whoopAlternativeFaq = alternatives[0].faq;
-export const runnaAlternativeFaq = alternatives[1].faq;
-export const athlyticAlternativeFaq = alternatives[2].faq;

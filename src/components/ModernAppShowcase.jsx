@@ -60,7 +60,7 @@ export default function ModernAppShowcase() {
         </div>
 
         <div className="pro-surface mt-16 rounded-3xl p-10 text-center">
-          <h3 className="font-display text-xl font-bold text-white">65+ features and growing</h3>
+          <h3 className="font-display text-xl font-bold text-white">See what P.R.O. can do</h3>
           <Link
             to="/features"
             className="mt-6 inline-block rounded-full border border-brand-pink/50 px-8 py-3 font-semibold text-white pro-chip"

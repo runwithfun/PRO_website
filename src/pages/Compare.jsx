@@ -4,8 +4,8 @@ import TuyoPageHero from '../components/TuyoPageHero';
 import TuyoFaq from '../components/TuyoFaq';
 import { APPS, CHECKED, ROWS, SOURCES, compareFaq } from '../content/compare';
 
-// AI coach comparison built around P.R.O.'s strengths. Every claim stays accurate;
-// competitor facts and sources live in src/content/compare.js.
+// AI coach comparison. Every claim stays accurate; competitor facts and sources
+// live in src/content/compare.js.
 
 export default function Compare() {
   return (
@@ -14,7 +14,7 @@ export default function Compare() {
         eyebrow="Comparison"
         lines={['AI coach apps', 'compared on MCP,', 'price and plans.']}
         accentIndex={1}
-        description="P.R.O. is the only coach app here with a free MCP connector for ChatGPT, Claude, Gemini, Grok and Perplexity, and it works with any device that writes to Apple Health. Compared with Athlytic, Bevel, WHOOP Coach, Gentler Streak, Google Health Coach, Runna, Apple’s Readiness and ChatGPT Health on price, hardware, plans and recovery, with sources."
+        description="P.R.O., Athlytic, Bevel, WHOOP Coach, Gentler Streak, Google Health Coach, Runna, Apple’s Readiness and ChatGPT Health side by side on MCP support, price, hardware, plans and recovery, with sources. We make P.R.O., so this is a vendor’s comparison."
       />
 
       <section className="mx-auto max-w-3xl px-4 pt-16 sm:px-6 sm:pt-20">
@@ -97,7 +97,7 @@ export default function Compare() {
 
           <h2>P.R.O. vs WHOOP Coach</h2>
           <p>
-            WHOOP Coach needs the WHOOP band and a membership from $199/year; P.R.O. works with the watch or ring you
+            WHOOP Coach needs the WHOOP band and a membership ($149 for the first year of WHOOP One, then $199 a year); P.R.O. works with the watch or ring you
             already have through Apple Health. WHOOP’s coach is built with OpenAI; P.R.O. lets you choose the AI model and
             use ChatGPT or Claude directly through its free MCP connector.
           </p>

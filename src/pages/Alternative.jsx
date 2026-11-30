@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import AssistantIcon from '../components/mcp/AssistantIcon';
 import { MCP_URL } from '../content/mcpGuides';
 import { CHECKED, alternatives } from '../content/alternatives';
+import { isNoindex } from '../seo';
 import './mcp-connect.css';
 import './assistant-guide.css';
 import './tools.css';
@@ -14,7 +15,7 @@ const ICONS = ['ChatGPT', 'Claude', 'Gemini', 'Grok', 'Perplexity', 'Codex'];
 // Content and sources live in src/content/alternatives.js.
 export default function Alternative({ id }) {
   const page = alternatives.find((a) => a.id === id);
-  const other = alternatives.filter((a) => a.id !== id);
+  const other = alternatives.filter((a) => a.id !== id && !isNoindex(a.path));
   const name = page.competitor;
   return (
     <div className="mcp-page tool-page alt-page">
@@ -23,6 +24,7 @@ export default function Alternative({ id }) {
         <h1 className="font-display font-extrabold tool-h1">{page.h1}</h1>
         <div className="ag-answer">
           {page.answer.map((p) => <p key={p}>{p}</p>)}
+          <p>We make P.R.O., so this is a vendor’s comparison.</p>
         </div>
         <dl className="ag-facts">
           {page.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}

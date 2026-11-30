@@ -7,6 +7,7 @@ import TuyoSpecSheet from '../components/TuyoSpecSheet';
 import TuyoStatement from '../components/TuyoStatement';
 import { useReveal } from '../hooks/useReveal';
 import Picture from '../components/ui/Picture';
+import { Link } from 'react-router-dom';
 
 const APP_STORE = 'https://apps.apple.com/us/app/p-r-o/id6749865568';
 
@@ -144,6 +145,23 @@ export default function AboutUs() {
       <VideoShowcase />
       <TuyoSpecSheet title="What P.R.O. is built on" specs={SPECS} />
       <TrainingPlanBlock />
+
+      <section className="mx-auto max-w-3xl px-4 py-20 sm:px-6 sm:py-28" aria-labelledby="who-makes">
+        <div className="privacy-md">
+          <h2 id="who-makes">Who makes P.R.O.</h2>
+          <p>
+            P.R.O. is made by a small independent team. The app and this website are operated by HAOTONG TECHNOLOGY
+            (HK) CO., LIMITED, and the <Link to="/terms">terms</Link> are governed by Hong Kong law. The MCP connector
+            for AI assistants is run by an independent developer based in Armenia. The{' '}
+            <Link to="/privacy">privacy policy</Link> says who processes which data.
+          </p>
+          <p>
+            The app is free on the{' '}
+            <a href={APP_STORE} target="_blank" rel="noopener">App Store</a>. If you have a question, or something on
+            this site is wrong or out of date, write to <a href="mailto:mail@proapp.uk">mail@proapp.uk</a>.
+          </p>
+        </div>
+      </section>
 
       <TuyoStatement
         lines={['ANALYSE', 'EVERY', 'SESSION']}

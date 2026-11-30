@@ -78,6 +78,7 @@ function head(route) {
     `<title>${esc(route.title)}</title>`,
     `<meta name="description" content="${esc(route.description)}" />`,
     `<link rel="canonical" href="${url}" />`,
+    ...(route.noindex ? ['<meta name="robots" content="noindex, follow" />'] : []),
     '<meta name="apple-itunes-app" content="app-id=6749865568" />',
     '<meta property="og:type" content="website" />',
     '<meta property="og:site_name" content="P.R.O." />',
@@ -208,6 +209,7 @@ const liveLastmod = new Map(
 const now = utc(new Date());
 const entries = [];
 for (const route of ROUTES) {
+  if (route.noindex) continue;
   const url = `${SITE}${route.path}`;
   const live = await fetchText(url);
   let mod;

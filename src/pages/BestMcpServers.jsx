@@ -19,7 +19,7 @@ export default function BestMcpServers() {
     <header className="connect-intro connect-wrap">
       <nav className="ag-crumbs" aria-label="Breadcrumb"><Link to="/">P.R.O.</Link><span aria-hidden="true">/</span><Link to="/apple-health-mcp">Apple Health MCP server</Link><span aria-hidden="true">/</span><span>Compared</span></nav>
       <p className="connect-eyebrow">COMPARISON · PRICES CHECKED {BEST_MCP_CHECKED.toUpperCase()}</p>
-      <h1 className="font-display font-extrabold tool-h1 hero-in">Best Apple Health MCP servers: {bestMcpAll.length} options compared</h1>
+      <h1 className="font-display font-extrabold tool-h1 hero-in">Apple Health MCP servers: {bestMcpAll.length} options compared</h1>
       <p className="tool-lead hero-fade ahm-lead" style={{ animationDelay: '80ms' }}>Every way we found to get Apple Health into ChatGPT, Claude and other assistants, hosted and open source: what each costs, whether you need a computer, and who it suits.</p>
       <div className="ag-answer hero-fade" style={{ animationDelay: '200ms' }}>
         <p><strong>P.R.O.</strong> is a free hosted option: add <code>{MCP_URL}</code> to your assistant, confirm with a one-time code from the iPhone app and ask. There’s no paid plan, no export file and no Mac, and it works with anything that writes to Apple Health, from Apple Watch to Garmin, WHOOP and Oura.</p>

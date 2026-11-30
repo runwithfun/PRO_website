@@ -21,7 +21,7 @@ const TICKER = [
   'PERSONAL RECORDS',
   'STREAK TRACKER',
   'TRAINING PLANS',
-  '65+ CAPABILITIES',
+  'SLEEP SCORE',
 ];
 
 const SPECS = [
@@ -78,7 +78,7 @@ export default function Features() {
     <div className="pro-page min-h-screen">
       <TuyoPageHero
         eyebrow="Features"
-        lines={['65+ capabilities.', 'One app.', 'Zero noise.']}
+        lines={['Every feature.', 'One app.', 'Zero noise.']}
         accentIndex={0}
         description="A free MCP connector for ChatGPT, Claude and Gemini, widget dashboards, training history and an AI coach that answers with your numbers."
       />

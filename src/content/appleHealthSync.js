@@ -43,26 +43,26 @@ export function syncSummary(guide) {
 export const formatChecked = (iso) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
-// Meta descriptions for device guides: a concrete benefit in whole sentences, up to 155 characters.
+// Meta descriptions for device guides: only what syncs and what the guide covers, up to 155 characters.
 const DEVICE_DESCRIPTIONS = {
-  garmin: 'Garmin Connect writes steps, heart rate, sleep, weight and workouts to Apple Health. Two-minute setup, then ask ChatGPT about it via P.R.O. MCP.',
-  whoop: 'WHOOP writes workouts, sleep, resting heart rate and more to Apple Health. Two-minute setup, then ask ChatGPT about it via P.R.O. MCP.',
-  oura: 'The Oura app writes sleep with stages, heart rate, steps and workouts to Apple Health. Two-minute setup, then ask ChatGPT about it via P.R.O. MCP.',
-  polar: 'Polar Flow writes workouts, energy, sleep duration, steps and weight to Apple Health. Two-minute setup, then ask ChatGPT about it via P.R.O. MCP.',
-  coros: 'The COROS app writes steps, heart rate, sleep, distance and workouts to Apple Health. Two-minute setup, then ask ChatGPT about it via P.R.O. MCP.',
-  suunto: 'Turn on Save to Apple Health in the Suunto app and workouts arrive with heart rate. Two-minute setup, then ask ChatGPT about it via P.R.O. MCP.',
-  fitbit: 'Google Health (formerly Fitbit) connects to Apple Health on iPhone: workouts, sleep, heart rate, steps. Then ask ChatGPT via P.R.O. MCP.',
-  samsung: "Galaxy Watch4 and newer don't pair with iPhone. See what older watches and the Merge bridge app bring into Apple Health, then use it in P.R.O.",
-  amazfit: 'Zepp stuck or data missing in Apple Health? Fixes inside. Steps, sleep and workouts sync; Helio Strap adds HRV. Ask AI via the free P.R.O. MCP.',
-  xiaomi: 'Mi Fitness sends steps, heart rate, sleep and workouts to Apple Health. Not showing up? Check Third-party data > Health. Then ask AI via free P.R.O. MCP.',
-  huawei: 'HUAWEI Health writes steps, workouts and weight to Apple Health. Steps low or missing? Run Me > Settings > Sync. Then ask any AI via the free P.R.O. MCP.',
-  withings: 'New Withings accounts from Oct 13, 2026 need Withings+ for Apple Health sync; older ones stay free. Setup, fixes, then ask AI via the free P.R.O. MCP.',
-  ultrahuman: 'The Ultrahuman app writes ring sleep, HRV and workouts to Apple Health. Two-minute setup, then ask ChatGPT about it via P.R.O. MCP.',
-  wahoo: 'The Wahoo app writes rides, runs and KICKR sessions to Apple Health. Two-minute setup, then ask ChatGPT about it via P.R.O. MCP.',
-  strava: 'Strava writes activities with distance and calories to Apple Health. Two-minute setup, then ask ChatGPT about it via P.R.O. MCP.',
-  zwift: 'Get Zwift rides into Apple Health through Strava or Garmin Connect, then ask ChatGPT about them via the free P.R.O. MCP connector.',
-  peloton: 'Bike, Tread and Row classes reach Apple Health through the Peloton iPhone app. Open it, check Write permissions, reconnect. Ask AI via the free P.R.O. MCP.',
-  myfitnesspal: 'MyFitnessPal writes your food diary, calories and nutrients to Apple Health. Two-minute setup, then ask ChatGPT about it via P.R.O. MCP.',
+  garmin: 'Garmin Connect writes steps, heart rate, sleep, weight and workouts to Apple Health. Setup takes about two minutes; HRV and resting heart rate do not sync.',
+  whoop: 'WHOOP writes workouts, sleep, resting heart rate and more to Apple Health, but not HRV. Setup steps, the double-counting fix and troubleshooting.',
+  oura: 'The Oura app writes sleep with stages, heart rate, steps and workouts to Apple Health, but not HRV or resting heart rate. Setup steps and fixes.',
+  polar: 'Polar Flow writes workouts, energy, sleep duration, steps and weight to Apple Health. Setup steps, what does not sync and troubleshooting.',
+  coros: 'The COROS app writes steps, heart rate, sleep, distance and workouts to Apple Health. Setup steps, what does not sync and troubleshooting.',
+  suunto: 'Turn on Save to Apple Health in the Suunto app and workouts arrive with heart rate. Sleep and HRV do not sync. Setup steps and fixes.',
+  fitbit: 'Google Health (formerly Fitbit) connects to Apple Health on iPhone: workouts, sleep, heart rate and steps sync, HRV does not. Setup steps and fixes.',
+  samsung: "Galaxy Watch4 and newer don't pair with iPhone. See what older watches and the Merge bridge app bring into Apple Health.",
+  amazfit: 'Zepp stuck or data missing in Apple Health? Fixes inside. Steps, sleep and workouts sync; Helio Strap adds HRV.',
+  xiaomi: 'Mi Fitness sends steps, heart rate, sleep and workouts to Apple Health. Not showing up? Check Third-party data > Health.',
+  huawei: 'HUAWEI Health writes steps, workouts and weight to Apple Health. Steps low or missing? Run Me > Settings > Sync.',
+  withings: 'New Withings accounts from Oct 13, 2026 need Withings+ for Apple Health sync; older ones stay free. Setup steps and fixes.',
+  ultrahuman: 'The Ultrahuman app writes ring sleep, HRV and workouts to Apple Health. Setup steps, the double-counting fix and troubleshooting.',
+  wahoo: 'The Wahoo app writes rides, runs and KICKR sessions to Apple Health. Setup steps, what does not sync and troubleshooting.',
+  strava: 'Strava writes activities with distance and calories to Apple Health. Steps, sleep and HRV do not sync. Setup steps and fixes.',
+  zwift: 'Get Zwift rides into Apple Health through Strava or Garmin Connect: setup steps, what arrives and troubleshooting.',
+  peloton: 'Bike, Tread and Row classes reach Apple Health through the Peloton iPhone app. Open it, check Write permissions, reconnect.',
+  myfitnesspal: 'MyFitnessPal writes your food diary, calories and nutrients to Apple Health. Setup steps, the double-counting fix and troubleshooting.',
 };
 
 export const guideDescription = (guide) => DEVICE_DESCRIPTIONS[guide.id];

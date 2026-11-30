@@ -150,7 +150,7 @@ export default function AboutUs() {
         <div className="privacy-md">
           <h2 id="who-makes">Who makes P.R.O.</h2>
           <p>
-            P.R.O. is made by a small independent team. The app and this website are operated by HAOTONG TECHNOLOGY
+            The P.R.O. app and this website are operated by HAOTONG TECHNOLOGY
             (HK) CO., LIMITED, and the <Link to="/terms">terms</Link> are governed by Hong Kong law. The MCP connector
             for AI assistants is run by an independent developer based in Armenia. The{' '}
             <Link to="/privacy">privacy policy</Link> says who processes which data.

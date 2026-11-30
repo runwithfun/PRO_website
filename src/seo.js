@@ -212,6 +212,7 @@ export const NOINDEX_PATHS = [
   '/apple-health-cherry-studio', '/apple-health-manus', '/apple-health-superhuman',
   '/athlytic-alternative', '/tools',
   '/coros-apple-health', '/polar-apple-health',
+  '/strava-apple-health', '/myfitnesspal-apple-health', '/fitbit-apple-health', '/wahoo-apple-health',
 ];
 export const isNoindex = (path) => NOINDEX_PATHS.includes(path);
 for (const route of ROUTES) if (isNoindex(route.path)) route.noindex = true;

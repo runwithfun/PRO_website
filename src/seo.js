@@ -3,7 +3,7 @@ import { deviceGuides } from './content/deviceGuides.js';
 import { HUB_PATH, hubTitle, hubDescription, guideDescription, deviceTitle } from './content/appleHealthSync.js';
 import { alternatives } from './content/alternatives.js';
 import { deviceChats, DEVICE_CHAT_CHECKED } from './content/deviceChatgpt.js';
-import { BEST_MCP_CHECKED_ISO, bestMcpAll } from './content/bestMcpServers.js';
+import { BEST_MCP_UPDATED_ISO, bestMcpAll } from './content/bestMcpServers.js';
 // Title и description каждой страницы. Используют и пререндер
 // (scripts/prerender.mjs, через src/entry-server.jsx), и браузер — чтобы
 // заголовок вкладки менялся при переходах внутри сайта.
@@ -183,9 +183,9 @@ export const ROUTES = [
     file: 'best-apple-health-mcp-servers.html',
     title: `${bestMcpAll.length} Apple Health MCP Servers Compared (2026): Free, Hosted, Local`,
     description:
-      'P.R.O., telo, Wellness Project, freddy, Fulcra, Shape, HealthAPI, Marrow, Vaultbeat and open-source export servers compared: price, computer, best use. Nov 26, 2026.',
+      'P.R.O., telo, Wellness Project, freddy, Fulcra, Shape, HealthAPI, Marrow, Vaultbeat, Health MCP and open-source servers compared: price, computer, best use.',
     faq: 'bestMcp',
-    dateModified: BEST_MCP_CHECKED_ISO,
+    dateModified: BEST_MCP_UPDATED_ISO,
     sources: ['src/pages/BestMcpServers.jsx', 'src/pages/apple-health-mcp.css', 'src/content/bestMcpServers.js'],
   },
   ...alternatives.map((a) => ({

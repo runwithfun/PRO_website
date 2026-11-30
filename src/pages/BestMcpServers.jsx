@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { MCP_URL } from '../content/mcpGuides';
-import { BEST_MCP_CHECKED, bestMcpAll, bestMcpColumns, bestMcpFaq, bestMcpPicks, bestMcpQuick, bestMcpRows, bestMcpVendors } from '../content/bestMcpServers';
+import { BEST_MCP_CHECKED, BEST_MCP_HEALTHMCP_CHECKED, bestMcpAll, bestMcpColumns, bestMcpFaq, bestMcpPicks, bestMcpQuick, bestMcpRows, bestMcpVendors } from '../content/bestMcpServers';
 import { formatChecked } from '../content/appleHealthSync';
 import './mcp-connect.css';
 import './assistant-guide.css';
@@ -25,7 +25,7 @@ export default function BestMcpServers() {
         <p><strong>P.R.O.</strong> is a free hosted option: add <code>{MCP_URL}</code> to your assistant, confirm with a one-time code from the iPhone app and ask. There’s no paid plan, no export file and no Mac, and it works with anything that writes to Apple Health, from Apple Watch to Garmin, WHOOP and Oura.</p>
         <p>We make P.R.O., so this is a vendor’s comparison. Every fact about another product comes from that product’s own site, GitHub or App Store listing, re-checked on the date in its column and linked there.</p>
       </div>
-      <p className="tool-reviewed">Last reviewed {BEST_MCP_CHECKED} · Sources below</p>
+      <p className="tool-reviewed">Last reviewed {BEST_MCP_CHECKED} · Health MCP added {BEST_MCP_HEALTHMCP_CHECKED} · Sources below</p>
     </header>
 
     <section className="connect-wrap connect-section" aria-labelledby="quick">
@@ -38,7 +38,7 @@ export default function BestMcpServers() {
     </section>
 
     <section className="connect-wrap connect-section" aria-labelledby="all">
-      <div className="connect-section-heading"><h2 id="all">All {bestMcpAll.length} Apple Health MCP servers at a glance</h2><p>Hosted servers first, then the ones you run yourself. Checked {BEST_MCP_CHECKED} on each project’s own site or GitHub.</p></div>
+      <div className="connect-section-heading"><h2 id="all">All {bestMcpAll.length} Apple Health MCP servers at a glance</h2><p>Hosted servers first, then the ones you run yourself. Checked {BEST_MCP_CHECKED} on each project’s own site or GitHub; Health MCP on {BEST_MCP_HEALTHMCP_CHECKED}.</p></div>
       <div className="ag-table best-mcp-all"><table>
         <caption className="sr-only">All Apple Health MCP servers we found, with type, computer requirement, price and best use</caption>
         <thead><tr><th scope="col">Server</th><th scope="col">Type</th><th scope="col">Computer needed</th><th scope="col">Price for MCP</th><th scope="col">Best for</th></tr></thead>

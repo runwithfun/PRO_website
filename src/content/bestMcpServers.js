@@ -8,6 +8,9 @@ import { MCP_URL } from './mcpGuides.js';
 
 export const BEST_MCP_CHECKED = 'November 26, 2026';
 export const BEST_MCP_CHECKED_ISO = '2026-11-26';
+// Health MCP was added and checked later than the rest; the page's dateModified follows it.
+export const BEST_MCP_HEALTHMCP_CHECKED = 'December 1, 2026';
+export const BEST_MCP_UPDATED_ISO = '2026-12-01';
 
 // One entry per column. P.R.O. goes first so it is visible before the table scrolls.
 // sources: the vendor's own pages behind its column, shown in the "Checked" row.
@@ -22,7 +25,7 @@ export const bestMcpVendors = [
 ];
 
 // Every Apple Health MCP option we found, one row each: [name, type, computer needed, price for MCP, best for, sources].
-// Facts from each product's own site or GitHub, checked November 26, 2026. GitHub numbers via the GitHub API that day.
+// Facts from each product's own site or GitHub, checked November 26, 2026 (Health MCP: December 1, 2026). GitHub numbers via the GitHub API that day.
 export const bestMcpAll = [
   ['P.R.O.', 'Hosted. Your iPhone syncs Apple Health.', 'No', 'Free. All 19 tools, no plan or trial.', 'Anyone who wants it in ChatGPT, Claude or Grok on the phone, with nothing to run.', [['Server page', '/apple-health-mcp']]],
   ['telo', 'Hosted. iPhone app syncs.', 'No', 'Free for your last 7 days. Pro $7.99 a month or $49 a year.', 'Questions about the past week.', [['Site', 'https://telo.health/apple-health-mcp']]],
@@ -35,6 +38,7 @@ export const bestMcpAll = [
   ['Marrow', 'Hosted Cloud MCP, or Local and Server MCP you run.', 'No, for Cloud', 'Local and Server free. Cloud needs Marrow Pro, $4.99 a month.', 'Running the server on your own network or server.', [['Connect', 'https://marrowhealthapp.com/connect']]],
   ['athletedata', 'Hosted. Pulls 41 apps through their APIs, Apple Health through its iPhone app.', 'No', 'MCP-only plan €9 a month after a 7-day trial.', 'Garmin, WHOOP and Oura through their own APIs.', [['Pricing', 'https://www.athletedata.health/pricing']]],
   ['Vaultbeat', 'Local server plus an iPhone app. Encrypted sync, decrypted on your machine.', 'Yes', 'Vaultbeat Pro $9.99 a month, $29.99 a year or $74.99 lifetime. 30-day trial.', 'Encrypted sync that only your computer can read.', [['MCP page', 'https://vaultbeat.app/mcp']]],
+  ['Health MCP', 'iPhone app uploads encrypted heart, sleep, activity and workout data; a client on your computer decrypts it. Needs Node.js 22 and an assistant that runs local MCP servers, such as Codex CLI.', 'Yes', 'Free. The app and its code (MIT) are free.', 'Encrypted sync for desktop MCP clients, when your key should never leave your hands.', [['Connect guide', 'https://healthmcp.cc/connect'], ['GitHub', 'https://github.com/iddogino/HealthMCP'], ['App Store', 'https://apps.apple.com/us/app/health-mcp-private-sync/id6809625249']]],
   ['Health Auto Export', 'Local server inside the iPhone app, on your network.', 'Yes', 'Needs Premium.', 'Desktop clients on your home network.', [['Server help', 'https://help.healthyapps.dev/en/health-auto-export/automations/server-connection/']]],
   ['MetricBridge + health-export-mcp', 'iPhone app exports files; open-source server reads them.', 'Yes', 'App $24.99 once after a 7-day trial. Server free (MIT).', 'Local files kept fresh through iCloud.', [['Site', 'https://healthexport.dev'], ['GitHub', 'https://github.com/PhilipAD/health-export-mcp']]],
   ['Open Wearables', 'Self-hosted platform with a built-in MCP server.', 'Yes', 'Core free (MIT).', 'Developers building on many wearables.', [['GitHub', 'https://github.com/the-momentum/open-wearables']]],
@@ -47,7 +51,7 @@ export const bestMcpAll = [
 // "Quick answer": the first thing on the page, by what the reader wants.
 export const bestMcpQuick = [
   { who: 'Free, in ChatGPT or Claude on your phone, nothing to run', pick: 'P.R.O.', why: 'Add one address, confirm with a code from the app, and all 19 tools are free.', to: '/apple-health-mcp' },
-  { who: 'Your data stays on your own computer', pick: 'an export-based open-source server', why: 'neiltron, rinoshiyo or the-momentum read an export on your machine. Vaultbeat syncs encrypted and decrypts locally, for a fee.' },
+  { who: 'Your data stays on your own computer', pick: 'an export-based open-source server', why: 'neiltron, rinoshiyo or the-momentum read an export on your machine. Health MCP and Vaultbeat sync encrypted and decrypt on your computer; Health MCP is free, Vaultbeat paid.' },
   { who: 'You’re building on many wearables', pick: 'Open Wearables', why: 'A self-hosted platform from Momentum with its own MCP server.' },
   { who: 'You only ask about the last week', pick: 'P.R.O., telo or freddy', why: 'P.R.O. is free with no paid tier, and its records reach back up to 10 years of workouts. telo and freddy have free tiers capped at 7 days.' },
 ];
@@ -79,8 +83,8 @@ export const bestMcpFaq = [
   { q: 'Which open-source Apple Health MCP servers are there?', a: 'The ones we checked on ' + BEST_MCP_CHECKED + ': the-momentum/apple-health-mcp-server (Apple Health XML export, now part of Open Wearables), neiltron/apple-health-mcp (CSV exports, DuckDB), rinoshiyo/apple-health-mcp-server (export.xml, ECG and GPX, 21 tools), davidmosiah/apple-health-mcp (export files, 18 tools) and health-export-mcp, which reads files from the MetricBridge app. All are MIT-licensed and run on your computer.' },
   { q: 'Is there a free Apple Health MCP server?', a: 'Yes. The P.R.O. connector is free with no paid plan or trial. telo and freddy have free tiers limited to 7 days, Fulcra’s free plan shows insights for the last 7 days, Wellness Project allows 3 analyses a day for free, and Marrow’s Local and Server options are free if you run them yourself. Open-source servers such as neiltron, rinoshiyo and the-momentum are free too, but read an export file on your computer.' },
   { q: 'What is the difference between a hosted and a local Apple Health MCP server?', a: 'A hosted server runs on the vendor’s computers, so any assistant can reach it over the internet, including ChatGPT and Claude on your phone. A local server runs on your iPhone, Mac or your own server; your data stays closer to home, but the assistant has to be on the same network, and some local servers stop when the app leaves the screen.' },
-  { q: 'Do I need a Mac to use an Apple Health MCP server?', a: 'Not with a hosted server such as P.R.O., telo, Wellness Project, Somvia, Marrow Cloud or athletedata: you add an address in your assistant. Health Auto Export serves data from the iPhone on your local network, so its clients run on a computer on that network.' },
-  { q: 'Which Apple Health MCP server works with ChatGPT and Claude on iPhone?', a: 'A hosted one, because the assistant connects over the internet and there is no local server to reach. We tested P.R.O. in ChatGPT, Claude and Grok on iPhone, and the same connection works on the web and on desktop.' },
+  { q: 'Do I need a Mac to use an Apple Health MCP server?', a: 'Not with a hosted server such as P.R.O., telo, Wellness Project, Somvia, Marrow Cloud or athletedata: you add an address in your assistant. Health Auto Export serves data from the iPhone on your local network, so its clients run on a computer on that network. Health MCP and Vaultbeat decrypt your data on your computer, so you need one there too.' },
+  { q: 'Which Apple Health MCP server works with ChatGPT and Claude on iPhone?', a: 'A hosted one, because the assistant connects over the internet and there is no local server to reach. We tested P.R.O. in ChatGPT, Claude and Grok on iPhone, and the same connection works on the web and on desktop. Health MCP says assistants that accept only a remote MCP address can’t use its connector, because decryption runs on your computer.' },
   { q: 'Does an Apple Health MCP server work with Garmin, WHOOP or Oura?', a: 'Yes, for whatever those devices write to Apple Health. P.R.O. reads Apple Health, so the device doesn’t matter. athletedata connects to Garmin, WHOOP and Oura through their own APIs, and Wellness Project links to Oura directly.' },
   { q: 'Are these prices up to date?', a: 'We checked them on ' + BEST_MCP_CHECKED + ' on each vendor’s site, GitHub or App Store listing, linked in the table. Vendors change prices and run promotions, so confirm on their page before you buy. telo, for example, was running a Black Friday offer on its first year that day.' },
 ];

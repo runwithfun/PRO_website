@@ -209,9 +209,9 @@ export const ROUTES = [
 // noindex meta, the sitemap skips them and sibling lists on indexable pages leave them out.
 export const NOINDEX_PATHS = [
   '/garmin-to-chatgpt', '/whoop-to-chatgpt', '/oura-to-chatgpt',
-  '/apple-health-cherry-studio', '/apple-health-manus', '/apple-health-superhuman', '/apple-health-grok-bot',
+  '/apple-health-cherry-studio', '/apple-health-manus', '/apple-health-superhuman',
   '/athlytic-alternative', '/tools',
-  '/coros-apple-health', '/polar-apple-health', '/zwift-apple-health',
+  '/coros-apple-health', '/polar-apple-health',
 ];
 export const isNoindex = (path) => NOINDEX_PATHS.includes(path);
 for (const route of ROUTES) if (isNoindex(route.path)) route.noindex = true;

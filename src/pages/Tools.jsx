@@ -14,6 +14,7 @@ const MORE = [
   ['/best-apple-health-mcp-servers', 'Apple Health MCP servers compared', 'Hosted and open-source options with prices and setup.'],
   ['/apple-health-ai-outside-us', 'Apple Health in ChatGPT and Claude outside the US', 'What works in the UK, EU, Canada, Australia and India.'],
   ['/apple-health-sync', 'Sync any tracker with Apple Health', 'Garmin, WHOOP, Oura, Polar, COROS and more, step by step.'],
+  ['/articles', 'Articles from the team', 'MCP for athletes, adaptive plans, year wrap and making the most of fitness data.'],
 ];
 
 export default function Tools() {

@@ -30,6 +30,9 @@ import { alternatives } from './content/alternatives';
 import Terms from './pages/Terms';
 import Support from './pages/Support';
 import Changelog from './pages/Changelog';
+import Articles from './pages/Articles';
+import Article from './pages/Article';
+import { articles } from './content/articles';
 import ModernNav from './components/ModernNav';
 import ModernFooter from './components/ModernFooter';
 import ScrollToTop from './components/ScrollToTop';
@@ -108,6 +111,8 @@ export function AppShell() {
             <Route path="/terms" element={<Terms />} />
             <Route path="/support" element={<Support />} />
             <Route path="/changelog" element={<Changelog />} />
+            <Route path="/articles" element={<Articles />} />
+            {articles.map((a) => <Route key={a.id} path={a.path} element={<Article id={a.id} />} />)}
           </Routes>
         </main>
         <ModernFooter />

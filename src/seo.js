@@ -4,6 +4,7 @@ import { HUB_PATH, hubTitle, hubDescription, guideDescription, deviceTitle } fro
 import { alternatives } from './content/alternatives.js';
 import { deviceChats, DEVICE_CHAT_CHECKED } from './content/deviceChatgpt.js';
 import { BEST_MCP_UPDATED_ISO, bestMcpAll } from './content/bestMcpServers.js';
+import { ARTICLES_HUB, ARTICLES_PATH, articles } from './content/articles.js';
 // Title и description каждой страницы. Используют и пререндер
 // (scripts/prerender.mjs, через src/entry-server.jsx), и браузер — чтобы
 // заголовок вкладки менялся при переходах внутри сайта.
@@ -178,6 +179,22 @@ export const ROUTES = [
       'Release notes for the P.R.O. iPhone app and its free MCP connector for ChatGPT, Claude and other assistants, newest first, with versions and dates.',
     sources: ['src/pages/Changelog.jsx', 'src/pages/changelog.css', 'src/content/changelog.js'],
   },
+  {
+    path: ARTICLES_PATH,
+    file: 'articles.html',
+    title: ARTICLES_HUB.title,
+    description: ARTICLES_HUB.description,
+    sources: ['src/pages/Articles.jsx', 'src/pages/Article.jsx', 'src/pages/articles.css', 'src/content/articles.js', 'media/articles'],
+  },
+  ...articles.map((a) => ({
+    path: a.path,
+    file: `${a.path.slice(1)}.html`,
+    title: a.title,
+    description: a.description,
+    dateModified: a.published,
+    article: a.id,
+    sources: ['src/pages/Article.jsx', 'src/pages/articles.css', 'src/content/articles.js', 'media/articles'],
+  })),
   {
     path: '/best-apple-health-mcp-servers',
     file: 'best-apple-health-mcp-servers.html',

@@ -38,6 +38,12 @@ export const PUBLISHED = {
   '/athlytic-alternative': '2026-11-26',
   '/tools': '2026-11-26',
   '/analyze-apple-health-data-with-ai': '2026-11-26',
+  '/articles': '2026-12-15',
+  '/a-year-in-review-that-follows-you': '2026-12-15',
+  '/static-vs-adaptive-training-plans': '2026-12-15',
+  '/where-to-connect-fitness-data-via-mcp': '2026-12-15',
+  '/mcp-for-athletes': '2026-12-15',
+  '/how-to-make-the-most-from-your-fitness-data': '2026-12-15',
 };
 // Device guides (/garmin-apple-health and the rest) all went live together.
 export const DEVICE_GUIDES_PUBLISHED = '2026-10-27';

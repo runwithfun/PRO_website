@@ -13,6 +13,7 @@ import { deviceChats, guideOf } from './content/deviceChatgpt.js';
 import { HUB_PATH, hubFaq } from './content/appleHealthSync.js';
 import { alternatives } from './content/alternatives.js';
 import { changelog } from './content/changelog.js';
+import { ARTICLES_PATH, articles } from './content/articles.js';
 import { CHATGPT_PLUGIN } from './content/deviceChatgpt.js';
 import { isNoindex } from './seo.js';
 import { PUBLISHED, DEVICE_GUIDES_PUBLISHED, isoDate } from './content/pageDates.js';
@@ -73,6 +74,7 @@ export function structuredData(route, store = {}) {
   const dg = route.device && deviceGuides.find((g) => g.id === route.device);
   const dc = route.deviceChat && deviceChats.find((c) => c.id === route.deviceChat);
   const dcGuide = dc && guideOf(dc);
+  const article = route.article && articles.find((a) => a.id === route.article);
   if (route.path === HUB_PATH) {
     const indexedGuides = deviceGuides.filter((g) => !isNoindex(g.path));
     graph.push({
@@ -115,10 +117,46 @@ export function structuredData(route, store = {}) {
             { '@type': 'ListItem', position: 2, name: 'Connect AI assistants', item: `${SITE}/mcp-connect` },
             { '@type': 'ListItem', position: 3, name: ag.name, item: `${SITE}${route.path}` },
           ]
+        : article
+        ? [
+            { '@type': 'ListItem', position: 1, name: 'P.R.O.', item: `${SITE}/` },
+            { '@type': 'ListItem', position: 2, name: 'Articles', item: `${SITE}${ARTICLES_PATH}` },
+            { '@type': 'ListItem', position: 3, name: article.h1, item: `${SITE}${route.path}` },
+          ]
+        : route.path === ARTICLES_PATH
+        ? [
+            { '@type': 'ListItem', position: 1, name: 'P.R.O.', item: `${SITE}/` },
+            { '@type': 'ListItem', position: 2, name: 'Articles', item: `${SITE}${ARTICLES_PATH}` },
+          ]
         : [
             { '@type': 'ListItem', position: 1, name: 'P.R.O.', item: `${SITE}/` },
             { '@type': 'ListItem', position: 2, name: route.title.split(' — ')[0], item: `${SITE}${route.path}` },
           ],
+    });
+  }
+  if (route.path === ARTICLES_PATH) {
+    graph.push({
+      '@type': 'ItemList', '@id': `${SITE}${ARTICLES_PATH}#list`,
+      name: 'P.R.O. articles',
+      numberOfItems: articles.length,
+      itemListElement: articles.map((a, i) => ({
+        '@type': 'ListItem', position: i + 1, name: a.h1, url: `${SITE}${a.path}`,
+      })),
+    });
+  }
+  if (article) {
+    graph.push({
+      '@type': 'Article',
+      '@id': `${SITE}${route.path}#article`,
+      headline: article.h1,
+      description: route.description,
+      datePublished: article.published,
+      dateModified: article.published,
+      author: { '@id': `${SITE}/#org` },
+      publisher: { '@id': `${SITE}/#org` },
+      mainEntityOfPage: { '@id': `${SITE}${route.path}#webpage` },
+      isPartOf: { '@id': `${SITE}/#website` },
+      about: { '@id': `${SITE}/#app` },
     });
   }
   if (route.path === '/mcp-connect') {
@@ -152,6 +190,8 @@ export function structuredData(route, store = {}) {
     ...(dg && { dateModified: dg.checked }),
     ...(dc && { about: { '@id': `${SITE}/#app` } }),
     ...(route.path === HUB_PATH && { mainEntity: { '@id': `${SITE}${HUB_PATH}#devices` } }),
+    ...(route.path === ARTICLES_PATH && { mainEntity: { '@id': `${SITE}${ARTICLES_PATH}#list` } }),
+    ...(article && { mainEntity: { '@id': `${SITE}${route.path}#article` }, author: { '@id': `${SITE}/#org` } }),
     ...(route.dateModified && { dateModified: route.dateModified }),
     ...(route.path === '/changelog' && { about: { '@id': `${SITE}/#app` }, dateModified: [changelog[0].date, PUBLISHED['/changelog']].sort().at(-1) }),
   });

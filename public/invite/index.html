@@ -35,6 +35,7 @@
     body {
       margin: 0;
       min-height: 100vh;
+      min-height: 100svh;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -96,37 +97,6 @@
       animation: slideUp 0.6s ease-out forwards;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 28px;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .brand-mark {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      background: var(--pink);
-      font-family: 'Syne', system-ui, sans-serif;
-      font-size: 0.875rem;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .brand-name {
-      font-family: 'Syne', system-ui, sans-serif;
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
     .card {
       border: 1px solid rgba(212, 45, 120, 0.2);
       background: linear-gradient(160deg, #141414 0%, #0a0a0a 100%);
@@ -136,34 +106,12 @@
       text-align: center;
     }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border-radius: 999px;
-      border: 1px solid rgba(212, 45, 120, 0.15);
-      background: rgba(255, 255, 255, 0.04);
-      padding: 8px 16px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--pink);
-      margin-bottom: 20px;
-    }
-
-    .badge-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--pink);
-    }
-
     h1 {
       font-family: 'Syne', system-ui, sans-serif;
       font-size: clamp(1.75rem, 5vw, 2.25rem);
       font-weight: 800;
       line-height: 1.15;
+      text-wrap: balance;
       margin: 0 0 12px;
       letter-spacing: -0.02em;
     }
@@ -171,22 +119,32 @@
     .subtitle {
       color: rgba(255, 255, 255, 0.55);
       line-height: 1.6;
+      text-wrap: balance;
       margin: 0 0 24px;
       font-size: 1rem;
     }
 
     .code-label {
+      display: block;
+      cursor: pointer;
       font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--pink);
-      margin-bottom: 10px;
+      color: var(--pink-soft);
+      padding-bottom: 10px;
     }
 
     .code {
+      appearance: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      cursor: pointer;
       font-family: ui-monospace, 'SF Mono', monospace;
-      font-size: clamp(1.5rem, 6vw, 2rem);
+      font-size: clamp(1.25rem, 6.5vw, 2rem);
       font-weight: 800;
       letter-spacing: 0.18em;
       color: #fff;
@@ -198,11 +156,27 @@
       box-shadow: 0 0 30px rgba(212, 45, 120, 0.12);
     }
 
-    .actions {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      align-items: center;
+    .code:hover, .code:active {
+      background: rgba(212, 45, 120, 0.16);
+    }
+
+    .code:focus-visible {
+      outline: 2px solid var(--pink-soft);
+      outline-offset: 4px;
+    }
+
+    .code svg {
+      flex-shrink: 0;
+      color: var(--pink-soft);
+    }
+
+    #code {
+      overflow-wrap: anywhere;
+    }
+
+    .manual-copy #code {
+      -webkit-user-select: all;
+      user-select: all;
     }
 
     .btn-primary {
@@ -225,27 +199,6 @@
     .btn-primary:hover {
       transform: scale(1.02);
       box-shadow: 0 0 70px rgba(212, 45, 120, 0.45);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      max-width: 280px;
-      padding: 12px 24px;
-      border-radius: 999px;
-      border: 1px solid rgba(212, 45, 120, 0.55);
-      color: #fff;
-      background: transparent;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .btn-secondary:hover {
-      background: rgba(212, 45, 120, 0.12);
     }
 
     .steps-callout {
@@ -311,15 +264,6 @@
       font-weight: 700;
     }
 
-    .steps-note {
-      margin: 14px 0 0;
-      padding-top: 14px;
-      border-top: 1px solid rgba(212, 45, 120, 0.25);
-      font-size: 0.85rem;
-      line-height: 1.5;
-      color: rgba(255, 255, 255, 0.55);
-    }
-
     .footer-link {
       display: block;
       margin-top: 28px;
@@ -353,18 +297,13 @@
       .page, .orb-a, .orb-b { animation: none; }
     }
 
-    .btn-secondary[hidden], .hint[hidden], .code-block[hidden], .no-code[hidden] { display: none; }
-
-    .btn-secondary {
-      text-decoration: none;
-    }
-
-    .hint {
-      margin: -4px 0 4px;
-      max-width: 280px;
-      font-size: 0.78rem;
-      line-height: 1.45;
-      color: rgba(255, 255, 255, 0.45);
+    @media (max-width: 480px) {
+      body { padding: 16px; }
+      .card { padding: 26px 18px 22px; }
+      h1 { font-size: clamp(1.45rem, 7.4vw, 1.75rem); }
+      .btn-primary { padding-inline: 12px; }
+      .steps-callout { padding: 16px 14px; margin-top: 22px; }
+      .steps-title { font-size: clamp(0.75rem, 3.45vw, 0.95rem); letter-spacing: 0; }
     }
 
     .no-code {
@@ -382,40 +321,33 @@
   <div class="grid-bg" aria-hidden="true"></div>
 
   <main class="page">
-    <a class="brand" href="https://proapp.uk/">
-      <span class="brand-mark">P</span>
-      <span class="brand-name">P.R.O.</span>
-    </a>
-
     <div class="card">
-      <div class="badge"><span class="badge-dot"></span> Friend invite</div>
       <h1>You're invited to P.R.O.</h1>
-      <p class="subtitle">Join with your friend's invite and get a 15% head start toward a free month of P.R.O.</p>
+      <p class="subtitle">Use an invite code to get a 15% head start toward a free month of P.R.O.</p>
 
       <div class="code-block" id="code-block" hidden>
-        <p class="code-label">Invite code</p>
-        <div class="code" id="code" aria-live="polite"></div>
+        <label class="code-label" for="copy-btn"><span id="copy-status" role="status">Tap to copy</span></label>
+        <button class="code" id="copy-btn" type="button" aria-label="Copy code" aria-describedby="code" data-analytics="invite_code_copied">
+          <span id="code"></span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="8" y="8" width="13" height="13" rx="3"/>
+            <path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/>
+          </svg>
+        </button>
       </div>
       <p class="no-code" id="no-code">Ask your friend for their invite link or code. You can add it in the app after you install.</p>
 
-      <div class="actions">
-        <a class="btn-primary" id="store-link" href="https://apps.apple.com/us/app/p-r-o/id6749865568">Download on the App Store</a>
-        <p class="hint" id="store-hint" hidden>Tapping this also copies your invite link. After installing, paste it in the app when it asks for an invite.</p>
-        <a class="btn-secondary" id="open-link" href="proapp://invite" hidden>Open in P.R.O.</a>
-        <button class="btn-secondary" id="copy-btn" type="button" data-analytics="invite_code_copied" hidden>Copy code</button>
-      </div>
+      <a class="btn-primary" id="store-link" href="https://apps.apple.com/us/app/p-r-o/id6749865568">Download on the App Store</a>
 
       <div class="steps-callout" role="note">
         <div class="steps-header">
           <span class="steps-icon" aria-hidden="true">!</span>
           <p class="steps-title">After you install</p>
         </div>
-        <ol class="steps-list">
-          <li>During sign-up, tap <strong>Paste invite link</strong>, or</li>
-          <li>Open <strong>this invite link again</strong>, or</li>
-          <li>Go to <strong>Settings → Invite Friends</strong> and enter the code</li>
-        </ol>
-        <p class="steps-note">The head start is progress toward a free month, not a discount.</p>
+        <ul class="steps-list">
+          <li>During sign-up, tap <strong>I have a referral code</strong>, paste your code and tap <strong>Continue</strong>.</li>
+          <li>Already signed up? Enter your code in <strong>Settings → Invite Friends</strong>.</li>
+        </ul>
       </div>
     </div>
 
@@ -435,8 +367,8 @@
           try { code = decodeURIComponent(m[1]).trim(); } catch (e) { code = m[1]; }
         }
       }
-      code = code.slice(0, 64);
-      if (!code) return;
+      // Only a bare P.R.O. referral code can be offered for copying.
+      if (!/^[A-HJ-NP-Z2-9]{6}$/i.test(code)) return;
 
       var enc = encodeURIComponent(code);
       var inviteURL = 'https://proapp.uk/invite/?code=' + enc;
@@ -444,56 +376,52 @@
       document.getElementById('code').textContent = code;
       document.getElementById('code-block').hidden = false;
       document.getElementById('no-code').hidden = true;
-      document.getElementById('store-hint').hidden = false;
-
-      var openLink = document.getElementById('open-link');
-      openLink.href = 'proapp://invite/' + enc;
-      openLink.hidden = false;
-
       var meta = document.querySelector('meta[name="apple-itunes-app"]');
       if (meta) meta.setAttribute('content', 'app-id=' + APP_ID + ', app-argument=' + inviteURL);
 
-      function fallbackCopy(text) {
+      var copyBtn = document.getElementById('copy-btn');
+      var status = document.getElementById('copy-status');
+      var hint = status.textContent;
+      var resetTimer;
+
+      async function copyCode() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(code);
+            return true;
+          } catch (error) {
+            console.error('Invite code clipboard write failed', error);
+          }
+        }
+
+        // Older webviews may only support copying a selection.
+        var ta = document.createElement('textarea');
         try {
-          var ta = document.createElement('textarea');
-          ta.value = text;
-          ta.setAttribute('readonly', '');
+          ta.value = code;
+          ta.readOnly = true;
           ta.style.position = 'fixed';
           ta.style.opacity = '0';
           document.body.appendChild(ta);
           ta.select();
-          var ok = document.execCommand('copy');
-          document.body.removeChild(ta);
-          return ok;
-        } catch (e) {
+          ta.setSelectionRange(0, code.length);
+          return document.execCommand('copy');
+        } catch (error) {
+          console.error('Invite code selection copy failed', error);
           return false;
+        } finally {
+          ta.remove();
+          copyBtn.focus({ preventScroll: true });
         }
       }
 
-      function copy(text) {
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            return navigator.clipboard.writeText(text).then(
-              function () { return true; },
-              function () { return fallbackCopy(text); }
-            );
-          }
-        } catch (e) {}
-        return Promise.resolve(fallbackCopy(text));
-      }
-
-      document.getElementById('store-link').addEventListener('click', function () {
-        copy(inviteURL);
-      });
-
-      var copyBtn = document.getElementById('copy-btn');
-      copyBtn.hidden = false;
-      copyBtn.addEventListener('click', function () {
-        copy(code).then(function (ok) {
-          if (!ok) return;
-          copyBtn.textContent = 'Copied!';
-          setTimeout(function () { copyBtn.textContent = 'Copy code'; }, 2000);
-        });
+      copyBtn.addEventListener('click', async function () {
+        var copied = await copyCode();
+        clearTimeout(resetTimer);
+        copyBtn.classList.toggle('manual-copy', !copied);
+        status.textContent = copied ? 'Copied!' : 'Select and copy manually';
+        if (copied) {
+          resetTimer = setTimeout(function () { status.textContent = hint; }, 2000);
+        }
       });
     })();
   </script>
